@@ -15,7 +15,7 @@ android {
         minSdk = 29
         targetSdk = 34
         versionCode = 100 // bei jedem Release um 1 erhöhen
-        versionName = "2.0.1"
+        versionName = "1.3"
     }
 
     val keystoreFile = file("release.jks")
