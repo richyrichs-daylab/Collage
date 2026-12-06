@@ -14,8 +14,8 @@ android {
         applicationId = "de.bildgestalter"
         minSdk = 29
         targetSdk = 34
-        versionCode = (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1)
-        versionName = "2.0"
+        versionCode = 100 // bei jedem Release um 1 erhöhen
+        versionName = "2.0.1"
     }
 
     val keystoreFile = file("release.jks")
