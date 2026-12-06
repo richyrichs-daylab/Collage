@@ -858,9 +858,9 @@ fun saveBitmap(context: Context, bmp: Bitmap, png: Boolean): Boolean {
     val resolver = context.contentResolver
     val ext = if (png) "png" else "jpg"
     val values = ContentValues().apply {
-        put(MediaStore.Images.Media.DISPLAY_NAME, "Bildgestalter_${System.currentTimeMillis()}.$ext")
+        put(MediaStore.Images.Media.DISPLAY_NAME, "Collage_${System.currentTimeMillis()}.$ext")
         put(MediaStore.Images.Media.MIME_TYPE, if (png) "image/png" else "image/jpeg")
-        put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Bildgestalter")
+        put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Collage")
         put(MediaStore.Images.Media.IS_PENDING, 1)
     }
     val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: return false

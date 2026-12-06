@@ -11,5 +11,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Bildgestalter"
+rootProject.name = "Collage"
 include(":app")
