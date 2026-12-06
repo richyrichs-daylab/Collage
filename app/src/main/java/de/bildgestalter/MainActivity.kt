@@ -7,6 +7,15 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.IntOffset
+import kotlin.math.roundToInt
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -287,28 +296,39 @@ fun SupportButton(modifier: Modifier, onClick: () -> Unit) {
 fun HomeScreen(onFreistil: () -> Unit, onCollage: () -> Unit, onReihe: () -> Unit) {
     val context = LocalContext.current
     Box(Modifier.fillMaxSize()) {
-        Canvas(Modifier.fillMaxSize()) { drawHomeBackground() }
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(top = 60.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            HomeButton(tr(S_FREE), Color(0xFFFF8A65), onFreistil)
-            HomeButton(tr(S_COLL), Color(0xFF7C4DFF), onCollage)
-            HomeButton(tr(S_ROW), Color(0xFF64B5F6), onReihe)
-        }
-        SupportButton(
-            Modifier
-                .align(Alignment.BottomEnd)
-                .navigationBarsPadding()
-                .padding(end = 10.dp, bottom = 10.dp)
-        ) {
-            try {
-                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SUPPORT_URL)))
-            } catch (e: Exception) {
-                // Kein Browser vorhanden: nichts tun
+        Image(
+            painter = painterResource(R.drawable.home_start),
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop
+        )
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            val d = LocalDensity.current
+            val wPx = with(d) { maxWidth.toPx() }
+            val hPx = with(d) { maxHeight.toPx() }
+            // Bild ist 1800x3800 und wird mit Crop mittig gefüllt
+            val s = maxOf(wPx / 1800f, hPx / 3800f)
+            val ox = (wPx - 1800f * s) / 2f
+            val oy = (hPx - 3800f * s) / 2f
+            @Composable
+            fun Zone(x1: Float, y1: Float, x2: Float, y2: Float, desc: String, onClick: () -> Unit) {
+                Box(
+                    Modifier
+                        .offset { IntOffset((ox + x1 * s).roundToInt(), (oy + y1 * s).roundToInt()) }
+                        .size(with(d) { ((x2 - x1) * s).toDp() }, with(d) { ((y2 - y1) * s).toDp() })
+                        .clickable(role = Role.Button) { onClick() }
+                        .semantics { contentDescription = desc }
+                )
+            }
+            Zone(575f, 866f, 1225f, 1514f, tr(S_FREE), onFreistil)
+            Zone(575f, 1575f, 1225f, 2224f, tr(S_COLL), onCollage)
+            Zone(575f, 2285f, 1225f, 2933f, tr(S_ROW), onReihe)
+            Zone(1133f, 3541f, 1756f, 3755f, supportText()) {
+                try {
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SUPPORT_URL)))
+                } catch (e: Exception) {
+                    // Kein Browser vorhanden: nichts tun
+                }
             }
         }
     }
