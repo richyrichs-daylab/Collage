@@ -320,9 +320,9 @@ fun HomeScreen(onFreistil: () -> Unit, onCollage: () -> Unit, onReihe: () -> Uni
                         .semantics { contentDescription = desc }
                 )
             }
-            Zone(575f, 866f, 1225f, 1514f, tr(S_FREE), onFreistil)
+            Zone(575f, 866f, 1225f, 1514f, tr(S_ROW), onReihe)
             Zone(575f, 1575f, 1225f, 2224f, tr(S_COLL), onCollage)
-            Zone(575f, 2285f, 1225f, 2933f, tr(S_ROW), onReihe)
+            Zone(575f, 2285f, 1225f, 2933f, tr(S_FREE), onFreistil)
             Zone(1146f, 3459f, 1765f, 3675f, supportText()) {
                 try {
                     context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SUPPORT_URL)))
