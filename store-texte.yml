@@ -1,0 +1,49 @@
+# Store-Texte für F-Droid. Eine Datei für alle Sprachen.
+# Neue Sprache: Block unter "languages" kopieren, Sprachcode ändern (z. B. fr-FR, es-ES, hi-IN).
+# Nach dem Hochladen erzeugt der Workflow "Store-Texte erzeugen" die Ordner unter fastlane/metadata/android/.
+# Grenzen: title max. 30 Zeichen, short max. 80 Zeichen, full max. 4000 Zeichen, changelog max. 500 Byte.
+
+versionCode: 100   # Changelog wird als changelogs/<versionCode>.txt abgelegt; bei jedem Release erhöhen
+
+languages:
+  en-US:
+    title: Collage
+    short: Freestyle collages, picture rows and slideshows with custom text
+    full: |
+      Collage — unleash your artist!
+
+      Core functions
+      • freestyle
+      • collages
+      • pic rows
+
+      Features
+      • adding texts and customize color, background, fonts, ...
+      • order pics in rows / slideshows (vertical & horizontal)
+      • more is coming in frightening version 3.0 ...
+
+      Languages
+      • 100+ fully available, including: English, Spanish, French, Hindi, ...
+      • TalkBack is included.
+    changelog: First release.
+
+  de-DE:
+    title: Collage
+    short: Freistil-Collagen, Bilderreihen und Slideshows mit eigenem Text
+    full: |
+      Collage — entfessle den Künstler in dir!
+
+      Kernfunktionen
+      • Freistil
+      • Collagen
+      • Bilderreihen
+
+      Funktionen
+      • Texte hinzufügen und Farbe, Hintergrund, Schriften usw. anpassen
+      • Bilder in Reihen / Slideshows anordnen (vertikal & horizontal)
+      • Mehr kommt in der furchterregenden Version 3.0 ...
+
+      Sprachen
+      • Über 100 Sprachen vollständig verfügbar, darunter: Englisch, Spanisch, Französisch, Hindi, ...
+      • TalkBack wird unterstützt.
+    changelog: Erste Veröffentlichung.
