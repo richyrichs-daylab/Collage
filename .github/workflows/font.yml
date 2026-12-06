@@ -1,0 +1,31 @@
+name: Schriftart ins Repo legen (einmalig)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  font:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Schriftart und Lizenz laden
+        run: |
+          BASE=https://raw.githubusercontent.com/google/fonts/main/ofl/russoone
+          mkdir -p app/src/main/res/font licenses
+          curl -fL --retry 3 -o app/src/main/res/font/russo_one.ttf "$BASE/RussoOne-Regular.ttf"
+          curl -fL --retry 3 -o licenses/OFL-RussoOne.txt "$BASE/OFL.txt"
+          test -s app/src/main/res/font/russo_one.ttf
+          test -s licenses/OFL-RussoOne.txt
+
+      - name: Committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f app/src/main/res/font/russo_one.ttf licenses/OFL-RussoOne.txt
+          git diff --cached --quiet && { echo "Nichts zu committen."; exit 0; }
+          git commit -m "Schriftart Russo One (OFL) ins Repo legen"
+          git push
