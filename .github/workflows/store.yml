@@ -1,0 +1,61 @@
+name: Store-Texte erzeugen
+
+# Läuft, wenn store-texte.yml geändert wird, oder manuell (Actions → Run workflow).
+# Bei Änderung über update*.zip bitte manuell starten.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "store-texte.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fastlane-Ordner erzeugen
+        run: |
+          pip install --quiet pyyaml
+          python3 - <<'PY'
+          import yaml, pathlib, sys
+          d = yaml.safe_load(open("store-texte.yml", encoding="utf-8"))
+          vc = str(d["versionCode"])
+          base = pathlib.Path("fastlane/metadata/android")
+          limits = {"title": 30, "short": 80, "full": 4000}
+          errors = []
+          for lang, t in d["languages"].items():
+              for k, m in limits.items():
+                  if len(t[k].strip()) > m:
+                      errors.append(f"{lang}.{k}: {len(t[k].strip())} > {m} Zeichen")
+              if len(t["changelog"].strip().encode()) > 500:
+                  errors.append(f"{lang}.changelog: über 500 Byte")
+          if errors:
+              print("::error::" + "; ".join(errors)); sys.exit(1)
+          for lang, t in d["languages"].items():
+              p = base / lang
+              (p / "changelogs").mkdir(parents=True, exist_ok=True)
+              files = {
+                  "title.txt": t["title"],
+                  "short_description.txt": t["short"],
+                  "full_description.txt": t["full"],
+                  f"changelogs/{vc}.txt": t["changelog"],
+              }
+              for name, text in files.items():
+                  (p / name).write_text(text.strip() + "\n", encoding="utf-8")
+              print("OK", lang)
+          PY
+
+      - name: Committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fastlane
+          git diff --cached --quiet && { echo "Keine Änderungen."; exit 0; }
+          git commit -m "Store-Texte aktualisiert"
+          git push
