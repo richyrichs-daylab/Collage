@@ -323,7 +323,7 @@ fun HomeScreen(onFreistil: () -> Unit, onCollage: () -> Unit, onReihe: () -> Uni
             Zone(575f, 866f, 1225f, 1514f, tr(S_FREE), onFreistil)
             Zone(575f, 1575f, 1225f, 2224f, tr(S_COLL), onCollage)
             Zone(575f, 2285f, 1225f, 2933f, tr(S_ROW), onReihe)
-            Zone(1133f, 3541f, 1756f, 3755f, supportText()) {
+            Zone(1146f, 3459f, 1765f, 3675f, supportText()) {
                 try {
                     context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SUPPORT_URL)))
                 } catch (e: Exception) {
