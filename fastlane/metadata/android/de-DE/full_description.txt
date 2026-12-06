@@ -1,14 +1,15 @@
 Collage — entfessle den Künstler in dir!
 
-Kombiniere deine Fotos, wie du willst:
-• Freistil: Bilder frei platzieren, verschieben und überlagern
-• Collagen: klassische Layouts mit einstellbaren Rahmen
-• Reihen und Slideshows: Bilder vertikal oder horizontal anordnen
-• Texte hinzufügen, mit eigenen Farben, Hintergründen und Schriften
-• Bildauflösung wählen und das Ergebnis exportieren
+Kernfunktionen
+• Freistil
+• Collagen
+• Bilderreihen
 
-Deine Daten bleiben auf deinem Gerät. Die App benötigt keine besonderen Berechtigungen, enthält keine Werbung und kein Tracking.
+Funktionen
+• Texte hinzufügen und Farbe, Hintergrund, Schriften usw. anpassen
+• Bilder in Reihen / Slideshows anordnen (vertikal & horizontal)
+• Mehr kommt in der furchterregenden Version 3.0 ...
 
-Über 100 Sprachen werden unterstützt, TalkBack ist eingebaut.
-
-Collage ist freie Software unter der AGPL-3.0.
+Sprachen
+• Über 100 Sprachen vollständig verfügbar, darunter: Englisch, Spanisch, Französisch, Hindi, ...
+• TalkBack wird unterstützt.
