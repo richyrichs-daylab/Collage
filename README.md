@@ -47,6 +47,8 @@
 ### ❤️ Donations
 *Stripe Link:* [much thanks](https://donate.stripe.com/eVq3cv8XAbah7W3gSm8bS00)
 
-### 👨‍⚖️ Legal Stuff
-Copyright © 2026 F. H. (richyrichs-daylab). All Rights Reserved.
-This repository is public for preview and showcase purposes only. Unauthorized copying, redistribution, or commercial use is strictly prohibited.
+### 👨‍⚖️ License
+Copyright © 2026 F. H. (richyrichs-daylab).
+
+Collage is free software, licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-or-later).
+You may use, study, modify and redistribute it under the terms of that license. Modified versions you distribute must be published under the same license, including their source code.
