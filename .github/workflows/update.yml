@@ -1,0 +1,79 @@
+name: Update aus ZIP übernehmen
+
+# Lädst du eine Datei update*.zip (z. B. update.zip) in den Hauptordner von main hoch,
+# wird sie entpackt, ins Repo übernommen, committet und danach der Build gestartet.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "update*.zip"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-zip
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ZIP entpacken und committen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          zips=(update*.zip)
+          [ ${#zips[@]} -gt 0 ] || { echo "Keine update*.zip gefunden."; exit 0; }
+
+          for z in "${zips[@]}"; do
+            echo "::group::$z"
+            unzip -tq "$z" >/dev/null || { echo "::error::$z ist keine gültige ZIP-Datei."; exit 1; }
+
+            bad=$(unzip -Z1 "$z" | grep -E '(^/|(^|/)\.\.(/|$))' || true)
+            if [ -n "$bad" ]; then
+              echo "::error::Unsichere Pfade in $z:"; echo "$bad"; exit 1
+            fi
+
+            skipped=$(unzip -Z1 "$z" | grep -E '^\.git(hub)?(/|$)' || true)
+            if [ -n "$skipped" ]; then
+              echo "::warning::Übersprungen (.git/.github kann dieser Workflow nicht ändern, bitte manuell hochladen):"
+              echo "$skipped"
+            fi
+
+            unzip -oq "$z" -x '.git/*' '.github/*'
+
+            if [ -f DELETE.txt ]; then
+              while IFS= read -r p || [ -n "$p" ]; do
+                p="${p%$'\r'}"
+                [ -n "$p" ] || continue
+                if [[ "$p" == /* || "$p" == *..* || "$p" == *'*'* || "$p" == .git* || "$p" == update*.zip || "$p" == "." ]]; then
+                  echo "::error::Unzulässiger Eintrag in DELETE.txt: $p"; exit 1
+                fi
+                echo "Lösche: $p"
+                rm -rf -- "$p"
+              done < DELETE.txt
+              rm -f DELETE.txt
+            fi
+
+            rm -f -- "$z"
+            echo "::endgroup::"
+          done
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen gegenüber dem Repo."
+          else
+            git commit -m "Update aus ${zips[*]} übernommen"
+          fi
+          git push
+
+          gh workflow run build.yml --ref "${GITHUB_REF_NAME}" || echo "::warning::Build konnte nicht gestartet werden."
