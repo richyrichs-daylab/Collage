@@ -3,7 +3,7 @@
 # Nach dem Hochladen erzeugt der Workflow "Store-Texte erzeugen" die Ordner unter fastlane/metadata/android/.
 # Grenzen: title max. 30 Zeichen, short max. 80 Zeichen, full max. 4000 Zeichen, changelog max. 500 Byte.
 
-versionCode: 100   # Changelog wird als changelogs/<versionCode>.txt abgelegt; bei jedem Release erhöhen
+versionCode: 101   # Changelog wird als changelogs/<versionCode>.txt abgelegt; bei jedem Release erhöhen
 
 languages:
   en-US:

@@ -11,11 +11,11 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "io.collage"
+        applicationId = "io.github.richyrichs_daylab.collage"
         minSdk = 29
         targetSdk = 34
-        versionCode = 100 // bei jedem Release um 1 erhöhen
-        versionName = "1.3"
+        versionCode = 101 // bei jedem Release um 1 erhöhen
+        versionName = "1.4"
     }
 
     val keystoreFile = file("release.jks")
